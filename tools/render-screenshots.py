@@ -251,6 +251,15 @@ def shot_cover():
     person(d, 824, 462, 0.8, (109, 63, 160), (71, 37, 110))
     chip(d, 824, 404, "HUGO 48%", sz=15)
     sprinkler_head(d, 252, 452, "sweep 2.6 s")
+    # Vera's memory, drawn: dashed route arrow from her to the ghost
+    for i in range(18):
+        t = i / 17
+        px = 830 + (566 - 830) * t; py = 300 + (410 - 300) * t - math.sin(t * math.pi) * 26
+        d.ellipse([px - 4, py - 4, px + 4, py + 4], fill=(160, 20, 35))
+    chip(d, 688, 300, "VERA remembers · route changed", fill=(255, 226, 226), sz=15)
+    chip(d, 348, 432, "spray masks footsteps", fill=(224, 242, 250), sz=15)
+    rr(d, [356, 500, 568, 546], 10, (255, 252, 240), INK, 3)
+    text(d, (462, 523), "3 WAIT sweep 2.6 s · toll -$20", F(17), INK, "mm")
     # priced decision in scene
     post_box(d, 120, 428, ["1 BANK 6 · seen 0%", "$180 safe"])
     post_box(d, 928, 428, ["2 CARRY 12 · seen 18%", "$360 · caught = lose all"], gate=True)
