@@ -141,7 +141,8 @@ def sprinkler(d, x, y, radius, facing, sweep_label):
 def sprinkler_head(d, x, y, label):
     d.rectangle([x - 6, y, x + 6, y + 34], fill=(90, 90, 100))
     d.ellipse([x - 15, y - 15, x + 15, y + 15], fill=(36, 86, 166), outline=CREAM, width=3)
-    chip(d, x + 66, y + 30, label, sz=16)
+    if label:
+        chip(d, x + 66, y + 30, label, sz=16)
 
 def fog_pane(d, box, peephole, fog_label, player_xy=None):
     x0, y0, x1, y1 = box
@@ -193,8 +194,7 @@ def top_bar(d, level_line, wary=76, clock="0:38", par="par 0:47"):
     d.rectangle([0, 0, W, 54], fill=DARK)
     text(d, (16, 4), "THE GLASSHOUSE POST", F(25), CREAM)
     text(d, (16, 34), level_line, F(14), (180, 220, 210))
-    chip(d, 452, 27, "1 Lift satchel", sz=15)
-    chip(d, 596, 27, "2 Post unseen", sz=15)
+    chip(d, 524, 27, "1 Lift satchel  ->  2 Post unseen", sz=15)
     text(d, (742, 8), "WARY", F(16), GOLD)
     rr(d, [742, 28, 862, 44], 7, (70, 90, 90))
     rr(d, [742, 28, 742 + 120 * wary / 100, 44], 7, RED)
@@ -206,7 +206,8 @@ def bottom_bands(d, near_miss, right_chip):
     d.rectangle([0, 566, W, 606], fill=(255, 252, 240))
     d.line([(0, 566), (W, 566)], fill=INK, width=3)
     text(d, (18, 586), near_miss, F(20), INK, "lm")
-    chip(d, 892, 586, right_chip, fill=(224, 242, 250), sz=15)
+    if right_chip:
+        chip(d, 892, 586, right_chip, fill=(224, 242, 250), sz=15)
     d.rectangle([0, 606, W, 640], fill=DARK)
     text(d, (W / 2, 623),
          "48 GLASSHOUSES x 8 DAWNS = 384 LEVELS · 1,152 MEDALS · BOT 384/384 UNSEEN",
@@ -233,24 +234,24 @@ def shot_cover():
     chip(d, 700, 542, "YOU · hidden in fog", fill=(13, 110, 110), fg=CREAM, sz=16)
     # belief ghost at the end of the prints
     person(d, 536, 438, 1.45, None, None, ghost=True)
-    chip(d, 536, 372, "VERA thinks: HERE", fill=(255, 226, 226), sz=17)
+    chip(d, 512, 368, "VERA thinks: HERE", fill=(255, 226, 226), sz=17)
     # satchel on the bench
     rr(d, [118, 292, 212, 348], 12, (146, 96, 44), INK, 3)
     d.rectangle([118, 292, 212, 312], fill=(110, 70, 30))
     for i in range(4):
         d.rectangle([130 + i * 20, 274, 146 + i * 20, 296], fill=CREAM, outline=INK)
-    chip(d, 185, 252, "DAWN SATCHEL · 12 letters", fill=(255, 240, 200), sz=16)
+    chip(d, 165, 252, "SATCHEL · 12 letters", fill=(255, 240, 200), sz=16)
     # wardens: Vera giant, the rest small with learnable timers
     person(d, 856, 226, 2.0, (180, 35, 42), (122, 20, 32))
     chip(d, 850, 114, "VERA 76% · hunts prints", fill=(255, 226, 226), sz=18)
     person(d, 208, 408, 0.9, (36, 86, 166), (23, 58, 115))
     text(d, (238, 358), "Z z", F(24), INK)
-    chip(d, 208, 342, "OTTO 12% · nods 0.8 s", sz=15)
+    chip(d, 208, 342, "OTTO 12%", sz=15)
     person(d, 330, 212, 0.95, (184, 134, 11), (122, 90, 6))
     chip(d, 330, 148, "LENA 34% · turns 1.4 s", sz=15)
     person(d, 824, 462, 0.8, (109, 63, 160), (71, 37, 110))
     chip(d, 824, 404, "HUGO 48%", sz=15)
-    sprinkler_head(d, 252, 452, "sweep 2.6 s")
+    sprinkler_head(d, 252, 452, None)
     # Vera's memory, drawn: dashed route arrow from her to the ghost
     for i in range(18):
         t = i / 17
@@ -258,8 +259,8 @@ def shot_cover():
         d.ellipse([px - 4, py - 4, px + 4, py + 4], fill=(160, 20, 35))
     chip(d, 688, 300, "VERA remembers · route changed", fill=(255, 226, 226), sz=15)
     chip(d, 348, 432, "spray masks footsteps", fill=(224, 242, 250), sz=15)
-    rr(d, [356, 500, 568, 546], 10, (255, 252, 240), INK, 3)
-    text(d, (462, 523), "3 WAIT sweep 2.6 s · toll -$20", F(17), INK, "mm")
+    rr(d, [322, 502, 592, 548], 10, (255, 252, 240), INK, 3)
+    text(d, (457, 525), "3 WAIT sweep 2.6 s · -$20", F(18), INK, "mm")
     # priced decision in scene
     post_box(d, 120, 428, ["1 BANK 6 · seen 0%", "$180 safe"])
     post_box(d, 928, 428, ["2 CARRY 12 · seen 18%", "$360 · caught = lose all"], gate=True)
@@ -269,7 +270,7 @@ def shot_cover():
          F(20), INK, "mm")
     top_bar(d, "LEVEL 164 OF 384 · Fern Steps · Amber Wash")
     bottom_bands(d, "NEAR MISS — fog saved you · Vera WARY cools 76% -> 18% in 6 s",
-                 "sweep turns 2.6 s")
+                 None)
     return img
 
 def shot_crossing():
@@ -288,9 +289,9 @@ def shot_crossing():
     rr(d, [548, 396, 596, 440], 9, (146, 96, 44), INK, 3)
     chip(d, 520, 352, "YOU · in the spray · 12 letters", fill=(13, 110, 110), fg=CREAM, sz=16)
     person(d, 820, 190, 1.7, (184, 134, 11), (122, 90, 6))
-    chip(d, 798, 80, "LENA 45% · turns 1.4 s", fill=(255, 240, 200), sz=17)
+    chip(d, 812, 124, "LENA 45% · turns 1.4 s", fill=(255, 240, 200), sz=16)
     person(d, 150, 200, 1.0, (180, 35, 42), (122, 20, 32))
-    chip(d, 150, 128, "VERA 58% · losing interest", sz=15)
+    chip(d, 150, 128, "VERA 58%", sz=15)
     # seed-pod decoy arc + valve wheel: the other two verbs, drawn
     for i in range(16):
         t = i / 15
@@ -302,8 +303,9 @@ def shot_crossing():
     for a in (0, 1.57, 3.14, 4.71):
         d.line([(732, 502), (732 + math.cos(a) * 30, 502 + math.sin(a) * 30)],
                fill=(36, 86, 166), width=7)
-    chip(d, 672, 548, "F valve · sweep reverses", sz=15)
-    sprinkler_head(d, 470, 400, "prints washing away")
+    chip(d, 612, 548, "F valve · sweep reverses", sz=15)
+    sprinkler_head(d, 470, 400, None)
+    chip(d, 438, 498, "prints washing away", fill=(224, 242, 250), sz=15)
     post_box(d, 110, 452, ["1 BANK 6 · seen 0%", "$180 safe"])
     post_box(d, 928, 452, ["2 CARRY 12 · seen 18%", "$360 · caught = lose all"], gate=True)
     rr(d, [210, 60, 742, 104], 16, (255, 252, 240), INK, 3)
